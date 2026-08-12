@@ -141,3 +141,38 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# ---------------------------------------------------------------------------
+# Vindo do template do NestJS: o template Node do GitHub acima cobre apenas
+# artefatos de build, nao arquivos de SO nem de editor.
+# ---------------------------------------------------------------------------
+
+# OS
+.DS_Store
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+# Ignora a pasta inteira, mas versiona a config compartilhavel do time
+# (debug, tarefas e extensoes recomendadas).
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Compiled output (o /dist ja esta coberto pelo `dist` acima)
+/build
+
+# pnpm
+pnpm-debug.log*
+
+# temp directory (o .temp ja esta coberto acima)
+.tmp
