@@ -11,11 +11,18 @@ export class CategoryService {
     }
 
     findAll(): Promise<Category[]> {
-        return this.categoryRepository.find();
+        return this.categoryRepository.find({
+            order: { name: 'ASC' }
+        });
     }
 
-    findOne(): Promise<Category> {
+    findOne(id: string): Promise<Category> {
+        const category = this.categoryRepository.findOneBy({ id });
 
+        if(!category) {
+            throw new NotFoundException('Categoria não encontrada');
+        }
+        return category;
     }
 
     create(): Promise<Category> {
