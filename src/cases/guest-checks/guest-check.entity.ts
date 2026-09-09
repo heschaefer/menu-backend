@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Spot } from "../spots/spot.entity";
 
 export enum GuestCheckStatus {
     OPENED = 'OPENED',
@@ -20,4 +21,8 @@ export class GuestCheck {
     })
 
     status: GuestCheckStatus;
+
+    @ManyToOne(() => Spot, { nullable: false })
+    @JoinColumn({ name: 'spot_id' })
+    spot: Spot;
 }

@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProductModule } from './cases/products/product.module';
 import { CategoryyModule } from './cases/categories/category.module';
 import { SpotModule } from './cases/spots/spot.module';
+import { GuestCheckModule } from './cases/guest-checks/guest-check.module';
 
 @Module({
   imports: [
@@ -31,7 +32,8 @@ import { SpotModule } from './cases/spots/spot.module';
     }),
     CategoryyModule,
     ProductModule,
-    SpotModule
+    SpotModule,
+    GuestCheckModule
   ],
   controllers: [],
   providers: [],
