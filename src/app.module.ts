@@ -1,12 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProductModule } from './cases/products/product.module';
+import { CategoryyModule } from './cases/categories/category.module';
+import { SpotModule } from './cases/spots/spot.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
-      inject: [ConfigModule],
+      inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
         const databaseUrl = configService.get<string>('DATABASE_URL');
         const databaseSchema = configService.get<string>('DATABASE_SCHEMA', 'public');
@@ -21,9 +24,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
           schema: databaseSchema,
           autoloadEntities: true,
           synchronize: true,
+          ssl:false
+          
         }
       }
-    })
+    }),
+    CategoryyModule,
+    ProductModule,
+    SpotModule
   ],
   controllers: [],
   providers: [],
