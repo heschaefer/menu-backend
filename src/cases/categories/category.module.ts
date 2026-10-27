@@ -10,4 +10,5 @@ import { CategoryService } from "./category.service";
     providers: [CategoryService],
     exports: [CategoryService]
 })
-export class CategoryyModule {}
+
+export class CategoryModule {}

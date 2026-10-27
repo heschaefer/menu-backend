@@ -1,6 +1,6 @@
-import { IsNotEmpty, IsUUID } from "class-validator";
+import { IsNotEmpty, IsString, IsUUID, MaxLength } from "class-validator";
 
 export class CreateGuestCheckDto {
     @IsUUID()
-    spotId: string;
+    spotID: string;
 }

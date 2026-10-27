@@ -10,4 +10,5 @@ import { SpotService } from "./spot.service";
     providers: [SpotService],
     exports: [SpotService]
 })
+
 export class SpotModule {}

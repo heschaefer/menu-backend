@@ -1,10 +1,9 @@
-import { Repository } from "typeorm";
-import { GuestCheck, GuestCheckStatus } from "./guest-check.entity";
-import { InjectRepository } from "@nestjs/typeorm";
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { CreateGuestCheckDto } from "./dto/create-guest-check";
-import { Spot } from "../spots/spot.entity";
-
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { GuestCheck, GuestCheckStatus } from './guest-check.entity';
+import { CreateGuestCheckDto } from './dto/create-guest-check';
+import { Spot } from '../spots/spot.entity';
 @Injectable()
 export class GuestCheckService {
     

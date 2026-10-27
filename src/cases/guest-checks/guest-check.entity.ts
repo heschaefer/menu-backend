@@ -1,17 +1,19 @@
-import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
+import { CreateDateColumn } from "typeorm/browser";
+import { PrimaryGeneratedColumn } from "typeorm/browser";
 import { Spot } from "../spots/spot.entity";
 
 export enum GuestCheckStatus {
-    OPENED = 'OPENED',
-    CLOSED = 'CLOSED'
+    OPENED = 'open',
+    CLOSED = 'closed'
 }
 
-@Entity('guest-check')
+@Entity('guest_checks')
 export class GuestCheck {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
-    @CreateDateColumn   ({name: 'created_at'})
+    @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;
 
     @Column({
@@ -19,10 +21,10 @@ export class GuestCheck {
         enum: GuestCheckStatus,
         default: GuestCheckStatus.OPENED
     })
-
     status: GuestCheckStatus;
-
-    @ManyToOne(() => Spot, { nullable: false })
-    @JoinColumn({ name: 'spot_id' })
+    @ManyToOne(() => Spot, {nullable: false})
+    @JoinColumn({name: 'spot_id'})
     spot: Spot;
+
+
 }

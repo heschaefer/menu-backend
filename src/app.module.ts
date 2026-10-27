@@ -1,39 +1,40 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ProductModule } from './cases/products/product.module';
-import { CategoryyModule } from './cases/categories/category.module';
-import { SpotModule } from './cases/spots/spot.module';
-import { GuestCheckModule } from './cases/guest-checks/guest-check.module';
+import { ProductModule } from './case/products/product.module';
+import { CategoryModule } from './case/categories/category.module';
+import { SpotModule } from './case/spots/spot.module';
+import { GuestCheckModule } from './case/guest-checks/guest-check.module';
+import { OrderModule } from './case/orders/order.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({isGlobal: true}),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        const databaseUrl = configService.get<string>('DATABASE_URL');
-        const databaseSchema = configService.get<string>('DATABASE_SCHEMA', 'public');
-        
-        if(!databaseUrl) {
-          throw new Error('A variavel de ambiente DATABASE_URL não foi encontrada');
-        }
+        const databaseURL = configService.get<string>('DATABASE_URL');
+        const dbSchema = configService.get<string>('DATABASE_SCHEMA');
 
+        if(!databaseURL) {
+          throw new Error('A variável de ambiente DATABASE_URL não foi encontrada.');
+        }
         return {
           type: 'postgres',
-          url: databaseUrl,
-          schema: databaseSchema,
-          autoloadEntities: true,
-          synchronize: true,
-          ssl:false
-          
+          url: databaseURL,
+          schema: dbSchema,
+          autoLoadEntities: true,
+          syncronize: true,
+          ssl: false
+
         }
       }
     }),
-    CategoryyModule,
+    CategoryModule,
     ProductModule,
     SpotModule,
-    GuestCheckModule
+    GuestCheckModule,
+    OrderModule
   ],
   controllers: [],
   providers: [],

@@ -8,12 +8,12 @@ export class CreateOrderItemDto {
     @IsInt()
     @IsPositive()
     quantity: number;
-
 }
+
 export class CreateOrderDto {
     @IsUUID()
     spotId: string;
-
+    
     @IsArray()
     @ArrayMinSize(1)
     @ValidateNested({ each: true })
