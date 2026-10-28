@@ -1,6 +1,6 @@
 // Ao omitir, se torna public. Export faz ser visível em todo o projeto
 
-import { Category } from 'src/case/categories/category.entity';
+import { Category } from '../categories/category.entity';
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { JoinColumn } from 'typeorm/browser/decorator/relations/JoinColumn.js';
 

@@ -1,12 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ProductModule } from './case/products/product.module';
-import { CategoryModule } from './case/categories/category.module';
-import { SpotModule } from './case/spots/spot.module';
-import { GuestCheckModule } from './case/guest-checks/guest-check.module';
-import { OrderModule } from './case/orders/order.module';
-
+import { ProductModule } from './cases/products/product.module';
+import { CategoryModule } from './cases/categories/category.module';
+import { SpotModule } from './cases/spots/spot.module';
+import { GuestCheckModule } from './cases/guest-checks/guest-check.module';
+import { OrderModule } from './cases/orders/order.module';
 @Module({
   imports: [
     ConfigModule.forRoot({isGlobal: true}),
