@@ -23,7 +23,7 @@ import { OrderModule } from './cases/orders/order.module';
           url: databaseURL,
           schema: dbSchema,
           autoLoadEntities: true,
-          syncronize: true,
+          synchronize: true,
           ssl: false
 
         }
