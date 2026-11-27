@@ -7,31 +7,32 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class SpotService {
-  constructor( 
-    @InjectRepository(Spot) 
-    
-        private readonly spotRepository: Repository<Spot> 
-    ) {}  
+  constructor(
+    @InjectRepository(Spot)
+
+        private readonly spotRepository: Repository<Spot>
+    ) {}
 
     findAll(): Promise<Spot[]> {
-        return this.spotRepository.find();
-            order: {name: 'ASC'}
+        return this.spotRepository.find({
+            order: { name: 'ASC' }
+        });
     }
 
     async findOne(id: string): Promise<Spot> {
         const spot = await this.spotRepository.findOneBy({id});
 
         if(!spot) {
-            throw new NotFoundException(`Categoria não encontrada!`);
+            throw new NotFoundException(`Mesa não encontrada!`);
         }
-        
+
         return spot;
     }
 
     create(dto: CreateSpotDto): Promise<Spot> {
         const spot = this.spotRepository.create({
-            name: dto.name,
-            active: true
+            name: dto.name.trim(),
+            active: dto.active ?? true
         });
         return this.spotRepository.save(spot);
         }
@@ -39,9 +40,9 @@ export class SpotService {
         const spot = await this.findOne(id);
 
         if(dto.name !== undefined) {
-            spot.name = dto.name;
+            spot.name = dto.name.trim();
         }
-            
+
         if(dto.active !== undefined) {
             spot.active = dto.active;
         }
