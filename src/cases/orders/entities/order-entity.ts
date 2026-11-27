@@ -1,5 +1,4 @@
-import { Column, CreateDateColumn, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { Entity } from "typeorm/browser/decorator/entity/Entity.js";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { OrderItem } from "./order-item.entity";
 import { GuestCheck } from "../../guest-checks/guest-check.entity";
 
@@ -7,7 +6,7 @@ export enum OrderStatus {
     NEW = 'NEW',
     PREPARING = 'PREPARING',
     READY = 'READY',
-    DELIVERY = 'DELIVERY',
+    DELIVERED = 'DELIVERED',
 }
 
 @Entity('order')

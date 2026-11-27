@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from "@nestjs/common";
 import { OrderService } from "./order.service";
 import { CreateOrderDto } from "./dto/create-order";
 import { UpdateOrderStatusDto } from "./dto/update-order-status";
 import { Order } from "./entities/order-entity";
+import { GuestCheckStatus } from "../guest-checks/guest-check.entity";
 
 
 @Controller('orders')
@@ -16,9 +17,15 @@ export class OrderController {
         return this.service.create(dto);
     }
 
+    // GET /orders                          -> todos os pedidos
+    // GET /orders?guestCheckId=<uuid>      -> pedidos de uma comanda
+    // GET /orders?guestCheckStatus=open    -> pedidos das comandas abertas (usado no Kanban)
     @Get()
-    findAll(): Promise<Order[]>{
-        return this.service.findAll();
+    findAll(
+        @Query('guestCheckId') guestCheckId?: string,
+        @Query('guestCheckStatus') guestCheckStatus?: GuestCheckStatus
+    ): Promise<Order[]>{
+        return this.service.findAll({ guestCheckId, guestCheckStatus });
     }
 
     @Get(':id')
