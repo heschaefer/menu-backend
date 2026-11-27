@@ -26,7 +26,7 @@ export class ProductController {
     }
 
     @Post()
-    create(dto: CreateProductDto): Promise<Product> {
+    create(@Body() dto: CreateProductDto): Promise<Product> {
         return this.service.create(dto);
     }
 

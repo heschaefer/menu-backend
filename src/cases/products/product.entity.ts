@@ -1,8 +1,7 @@
 // Ao omitir, se torna public. Export faz ser visível em todo o projeto
 
 import { Category } from '../categories/category.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { JoinColumn } from 'typeorm/browser/decorator/relations/JoinColumn.js';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Product {
@@ -16,17 +15,26 @@ export class Product {
     active: boolean;
 
     @Column({type: 'text', nullable: true})
-    description?: string;
+    description?: string | null;
 
     @Column({type:'numeric', precision: 10, scale: 2 })
     price: number;
 
     @Column({type: 'text', nullable: true})
-    picture?: string;
+    picture?: string | null;
 
-    @ManyToOne(()=> Category, {nullable: true})
+    // Indicador de prato vegetariano
+    @Column({type: 'boolean', default: false})
+    vegetarian: boolean;
+
+    // Indicador de novidade no cardápio
+    @Column({name: 'is_new', type: 'boolean', default: false})
+    isNew: boolean;
+
+    // Ao excluir a categoria, o produto fica sem categoria (em vez de dar erro de FK)
+    @ManyToOne(()=> Category, {nullable: true, onDelete: 'SET NULL'})
     @JoinColumn({name: 'category_id'})
     category: Category | null;
 
-    
+
 }
