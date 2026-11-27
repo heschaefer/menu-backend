@@ -11,7 +11,11 @@ export class Category {
     name: string;
 
     @Column({ type: 'text', nullable: true})
-    icon: string;
+    icon: string | null;
+
+    // Ordem em que a categoria aparece no cardápio (menor primeiro)
+    @Column({ name: 'display_order', type: 'integer', default: 0 })
+    displayOrder: number;
 
     @Column({type: 'boolean', default: true})
     active: boolean;

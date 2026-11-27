@@ -26,7 +26,7 @@ export class CategoryController {
     }
 
     @Post()
-    create(dto: CreateCategoryDto): Promise<Category> {
+    create(@Body() dto: CreateCategoryDto): Promise<Category> {
         return this.service.create(dto);
     }
 
