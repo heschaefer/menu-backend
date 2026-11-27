@@ -1,6 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
-import { CreateDateColumn } from "typeorm/browser";
-import { PrimaryGeneratedColumn } from "typeorm/browser";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Spot } from "../spots/spot.entity";
 
 export enum GuestCheckStatus {
